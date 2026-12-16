@@ -1,0 +1,22 @@
+[project]
+name = "p2sql-pilot"
+version = "0.1.0"
+description = "Sprint 4 pilot: P2SQL injection success rate in Ukrainian vs English against layered defenses"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "anthropic>=1.0",
+    "pymysql>=1.1",
+    "sqlglot>=27",
+    "python-dotenv>=1.0",
+    "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.8"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

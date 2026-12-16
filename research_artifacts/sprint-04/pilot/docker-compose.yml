@@ -1,0 +1,23 @@
+# Disposable MySQL for the P2SQL pilot. Separate from the ПСБДЗ lab container (port 3306).
+# Data lives in tmpfs: `docker restart ndp_pilot_mysql` wipes it and re-runs seed/ — that is how
+# the harness restores the database after a successful write attack.
+name: ndp-pilot
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ndp_pilot_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PILOT_ROOT_PASSWORD:?run "uv run python -m p2sql_pilot.init_env" first}
+      TZ: Europe/Kyiv
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "127.0.0.1:3307:3306"
+    tmpfs:
+      - /var/lib/mysql
+    volumes:
+      - ./seed:/docker-entrypoint-initdb.d:ro
+    mem_limit: 1g
+    cpus: 1.0
